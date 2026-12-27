@@ -1,4 +1,3 @@
-import logo from "../../assets/image/logo.png";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { Search, Bell, User, ChevronDown } from "lucide-react";
 import styles from "./Header.module.css";
@@ -20,6 +19,12 @@ const Header = () => {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [query, setQuery] = useState("");
+
+  const [notifications, setNotifications] = useState([
+    { id: 1, message: "A new season is now available." },
+    { id: 2, message: "Discover today's trending movies." },
+    { id: 3, message: "New titles have been added." },
+  ]);
 
   const headerRef = useRef(null);
   const navigate = useNavigate();
@@ -73,8 +78,8 @@ const Header = () => {
     >
       <div className={styles.container}>
         {/* logo */}
-        <Link to="/">
-          <img className={styles.logo} src={logo} alt="Netflix Logo" />
+        <Link to="/" className={styles.brand}>
+          Fikirte Cinema Demo
         </Link>
 
         {/* Mobile Navigation ("Browse ▾" dropdown on tablet & mobile) */}
@@ -154,6 +159,7 @@ const Header = () => {
           </form>
 
           {/* Notification */}
+          {/* Notification */}
           <div className={styles.notifContainer}>
             <button
               type="button"
@@ -166,11 +172,39 @@ const Header = () => {
               aria-expanded={isNotifOpen}
             >
               <Bell size={20} />
+
+              {notifications.length > 0 && (
+                <span className={styles.notificationBadge}>
+                  {notifications.length}
+                </span>
+              )}
             </button>
+
             {isNotifOpen && (
               <div className={styles.notifMenu}>
-                <p className={styles.notifEmpty}>You&apos;re all caught up.</p>
-                <p className={styles.notifHint}>No new notifications.</p>
+                {notifications.length > 0 ? (
+                  <>
+                    {notifications.map((notification) => (
+                      <div key={notification.id} className={styles.notifItem}>
+                        {notification.message}
+                      </div>
+                    ))}
+
+                    <button
+                      className={styles.markReadButton}
+                      onClick={() => setNotifications([])}
+                    >
+                      Mark all as read
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <p className={styles.notifEmpty}>
+                      You&apos;re all caught up.
+                    </p>
+                    <p className={styles.notifHint}>No new notifications.</p>
+                  </>
+                )}
               </div>
             )}
           </div>
@@ -183,7 +217,7 @@ const Header = () => {
                 setIsNotifOpen(false);
               }}
               className={styles.profileButton}
-              aria-label="Account Menu"
+              aria-label="Demo Profile Menu"
               aria-expanded={isProfileOpen}
             >
               <div className={styles.profileAvator}>
@@ -204,7 +238,7 @@ const Header = () => {
                   onClick={() => setIsProfileOpen(false)}
                   className={styles.profileMenuItem}
                 >
-                  Account
+                  Demo Profile
                 </Link>
                 <a
                   href="https://help.netflix.com"
@@ -213,7 +247,7 @@ const Header = () => {
                   onClick={() => setIsProfileOpen(false)}
                   className={styles.profileMenuItem}
                 >
-                  Help Center
+                  Netflix Help (External)
                 </a>
                 <hr className={styles.profileMenuDivider} />
                 {/* There is no authentication in this project, so "Sign out"
@@ -225,7 +259,7 @@ const Header = () => {
                   }}
                   className={styles.profileMenuItem}
                 >
-                  Sign out
+                  Return Home
                 </button>
               </div>
             )}

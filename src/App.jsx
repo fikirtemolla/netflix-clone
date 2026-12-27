@@ -21,19 +21,42 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="tv-shows" element={<BrowsePage key="tv" title="TV Shows" rows={TV_ROWS} />} />
-          <Route path="movies" element={<BrowsePage key="movies" title="Movies" rows={MOVIE_ROWS} />} />
-          <Route path="latest" element={<BrowsePage key="latest" title="New & Popular" rows={LATEST_ROWS} />} />
+          <Route
+            path="tv-shows"
+            element={<BrowsePage key="tv" title="TV Shows" rows={TV_ROWS} />}
+          />
+          <Route
+            path="movies"
+            element={
+              <BrowsePage key="movies" title="Movies" rows={MOVIE_ROWS} />
+            }
+          />
+          <Route
+            path="latest"
+            element={
+              <BrowsePage
+                key="latest"
+                title="New & Popular"
+                rows={LATEST_ROWS}
+              />
+            }
+          />
           <Route
             path="browse/languages"
-            element={<BrowsePage key="languages" title="Browse by Language" rows={LANGUAGE_ROWS} />}
+            element={
+              <BrowsePage
+                key="languages"
+                title="Browse by Language"
+                rows={LANGUAGE_ROWS}
+              />
+            }
           />
           <Route path="my-list" element={<MyList />} />
           <Route path="search" element={<Search />} />
           <Route
             path="account"
             element={
-              <Message title="Account">
+              <Message title="Demo Profile">
                 Accounts and sign-in aren&apos;t part of this demo.
               </Message>
             }

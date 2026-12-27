@@ -191,12 +191,18 @@
 
 .notificationBadge {
   position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 14px;
-  height: 14px;
-  background-color: red;
+  top: -3px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  background-color: #e50914;
+  color: #fff;
   border-radius: 50%;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 /* notifications dropdown (replaces the hardcoded "4" badge) */
 .notifContainer {
@@ -224,6 +230,32 @@
 .notifHint {
   color: #b3b3b0;
   font-size: 13px;
+}
+.notifItem {
+  padding: 14px 0;
+  border-bottom: 1px solid #404040;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.notifItem:hover {
+  color: #b3b3b0;
+}
+
+.markReadButton {
+  background: transparent;
+  border: none;
+  color: #b3b3b0;
+  font-size: 12px;
+  cursor: pointer;
+  width: 100%;
+  padding: 12px 0 0;
+  text-align: center;
+}
+
+.markReadButton:hover {
+  color: #fff;
+  text-decoration: underline;
 }
 .profileContanier {
   position: relative;
@@ -404,4 +436,10 @@
     right: 0;
     min-width: 160px;
   }
+}
+.brand {
+  color: #e50914;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
 }

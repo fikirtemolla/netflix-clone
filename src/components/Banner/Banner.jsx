@@ -1,4 +1,3 @@
-import NetflixBannerImage from "../../assets/image/logo.png";
 import { Play, Plus, Check } from "lucide-react";
 import styles from "./Banner.module.css";
 import { useMemo, useState } from "react";
@@ -39,17 +38,15 @@ const Banner = ({ items = [], loading = false }) => {
     >
       <div className={styles.contents}>
         {/* netflix image  */}
-        <img
-          className={styles.logoImg}
-          src={NetflixBannerImage}
-          alt="Netflix Logo"
-        />
+        <p>Featured Title</p>
 
         {/* title */}
         <h1 className={styles.title}>{movie ? getTitle(movie) : ""}</h1>
 
         {/* description */}
-        <p className={styles.description}>{movie ? truncate(movie.overview, 150) : ""}</p>
+        <p className={styles.description}>
+          {movie ? truncate(movie.overview, 150) : ""}
+        </p>
 
         {/* buttons */}
         <div className={styles.buttonContainer}>
@@ -59,7 +56,7 @@ const Banner = ({ items = [], loading = false }) => {
             disabled={!movie}
             onClick={() => openTrailer(movie)}
           >
-            <Play size={30} /> Play
+            <Play size={30} /> Watch Trailer
           </button>
           <button
             type="button"

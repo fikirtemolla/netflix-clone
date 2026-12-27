@@ -8,7 +8,7 @@ import "swiper/css/navigation";
 // Import Swiper styles
 import "swiper/css";
 import { itemKey } from "../../utility/movieMeta.js";
-import { API_KEY } from "../../utility/MovieInstance.js";
+
 
 const SKELETON_COUNT = 6;
 
@@ -30,14 +30,10 @@ const SlideShow = ({ title, movies, status = "ready", onRetry }) => {
 
       {status === "error" && (
         <p className={styles.error} role="alert">
-          {API_KEY
-            ? "Couldn't load this list. "
-            : "The TMDB API key is missing (set VITE_API_KEY). "}
-          {API_KEY && (
-            <button type="button" className={styles.retry} onClick={onRetry}>
-              Try again
-            </button>
-          )}
+          Couldn&apos;t load this list.{" "}
+          <button type="button" className={styles.retry} onClick={onRetry}>
+            Try again
+          </button>
         </p>
       )}
 
